@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://c7ptivusdkdyd"]
 
-[ext_resource type="Script" uid="uid://bl5hmyaivun41" path="res://Scenes/area_2d.gd" id="1_478pk"]
-[ext_resource type="Script" uid="uid://d28lgos0yimtn" path="res://Scenes/world.gd" id="1_642dx"]
+[ext_resource type="Script" uid="uid://bl5hmyaivun41" path="res://Scripts/area_2d.gd" id="1_478pk"]
+[ext_resource type="Script" uid="uid://d28lgos0yimtn" path="res://Scripts/world.gd" id="1_642dx"]
 [ext_resource type="Texture2D" uid="uid://c5gw04nn3j08l" path="res://icon.svg" id="2_642dx"]
 [ext_resource type="PackedScene" uid="uid://b7avcon5q1h8m" path="res://Scenes/UI.tscn" id="3_hw4rv"]
 [ext_resource type="PackedScene" uid="uid://c5m2qlha15sy0" path="res://Scenes/Player.tscn" id="4_3tp62"]
 [ext_resource type="PackedScene" uid="uid://ctuorys5rdh32" path="res://Scenes/Pounding.tscn" id="5_478pk"]
-[ext_resource type="Script" uid="uid://c284kbqfteth7" path="res://Scenes/interaction_controller.gd" id="6_642dx"]
-[ext_resource type="Script" uid="uid://cjmin8pq8hicj" path="res://Scenes/UI.gd" id="8_3tp62"]
+[ext_resource type="Script" uid="uid://c284kbqfteth7" path="res://Scripts/interaction_controller.gd" id="6_642dx"]
+[ext_resource type="Script" uid="uid://cjmin8pq8hicj" path="res://Scripts/UI.gd" id="8_3tp62"]
 [ext_resource type="PackedScene" uid="uid://cj3kuqc6tfw35" path="res://Scenes/Owner_scene.tscn" id="9_tsauk"]
 [ext_resource type="PackedScene" uid="uid://b1gw6h34e2pg2" path="res://Scenes/UI-owner.tscn" id="10_lrp6i"]
 

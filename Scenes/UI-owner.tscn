@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b1gw6h34e2pg2"]
 
-[ext_resource type="Script" uid="uid://bh8gelnwc8wl5" path="res://Scenes/ActivityMenu.gd" id="1_h4nqr"]
+[ext_resource type="Script" uid="uid://bh8gelnwc8wl5" path="res://Scripts/ActivityMenu.gd" id="1_h4nqr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ftygw"]
 bg_color = Color(1, 0.7452689, 0.81696486, 1)

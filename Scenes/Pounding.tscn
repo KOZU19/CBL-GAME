@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://ctuorys5rdh32"]
 
-[ext_resource type="Script" uid="uid://phbt1pncb4ub" path="res://Scenes/GeprekStation.gd" id="1_0dloi"]
+[ext_resource type="Script" uid="uid://phbt1pncb4ub" path="res://Scripts/GeprekStation.gd" id="1_0dloi"]
 [ext_resource type="Texture2D" uid="uid://c5gw04nn3j08l" path="res://icon.svg" id="2_wfiqj"]
-[ext_resource type="Script" uid="uid://c4sqsosn3pwaj" path="res://Scenes/pestle_controller.gd" id="3_5qia2"]
+[ext_resource type="Script" uid="uid://c4sqsosn3pwaj" path="res://Scripts/pestle_controller.gd" id="3_5qia2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1sxlr"]
 size = Vector2(592.5, 386)
