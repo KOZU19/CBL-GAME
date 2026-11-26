@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://b1gw6h34e2pg2"]
+
+[ext_resource type="Script" uid="uid://bh8gelnwc8wl5" path="res://Scenes/ActivityMenu.gd" id="1_h4nqr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ftygw"]
+bg_color = Color(1, 0.7452689, 0.81696486, 1)
+corner_radius_top_left = 36
+corner_radius_top_right = 26
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 15
+corner_detail = 10
+
+[node name="ActivityMenu" type="Control" unique_id=1095173697]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_h4nqr")
+
+[node name="Panel" type="Panel" parent="." unique_id=1206066851]
+layout_mode = 0
+offset_left = -37.0
+offset_top = -59.0
+offset_right = 299.0
+offset_bottom = 150.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ftygw")
+
+[node name="Label" type="Label" parent="Panel" unique_id=1244325196]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 17.0
+offset_right = 333.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0.029506557, 0.029506557, 0.029506557, 1)
+text = "Ask Pak Kiyo  to do something together ?"
+
+[node name="PlayCardButton" type="Button" parent="Panel" unique_id=258822143]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 49.0
+offset_right = 308.0
+offset_bottom = 110.0
+text = "Lets play memory card!
+"
+
+[node name="WatchTV" type="Button" parent="Panel" unique_id=1178535470]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 124.0
+offset_right = 311.0
+offset_bottom = 185.0
+text = "Hey, lets watch TV together!"

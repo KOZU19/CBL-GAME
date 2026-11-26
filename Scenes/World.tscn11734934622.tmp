@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://lgrwn18ww7b7"]
+
+[ext_resource type="Script" uid="uid://bl5hmyaivun41" path="res://Scenes/area_2d.gd" id="1_5nsto"]
+[ext_resource type="PackedScene" uid="uid://cckfn60snfs0t" path="res://Scenes/GeprekStation.tscn" id="2_gjpho"]
+[ext_resource type="Texture2D" uid="uid://c5gw04nn3j08l" path="res://icon.svg" id="3_45d1s"]
+[ext_resource type="PackedScene" uid="uid://b7avcon5q1h8m" path="res://Scenes/UI.tscn" id="3_p70al"]
+[ext_resource type="PackedScene" uid="uid://c5m2qlha15sy0" path="res://Scenes/Player.tscn" id="4_gjpho"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iyjhp"]
+size = Vector2(1143.625, 158.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ftygw"]
+size = Vector2(191.59375, 398)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t2cgd"]
+size = Vector2(237.10156, 197)
+
+[node name="Main" type="Node2D" unique_id=77500670]
+
+[node name="kitchen" type="StaticBody2D" parent="." unique_id=898064931]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="kitchen" unique_id=1474857024]
+position = Vector2(576, 81)
+shape = SubResource("RectangleShape2D_iyjhp")
+debug_color = Color(0.50932586, 0.54469365, 0.5425589, 0.41960785)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="kitchen" unique_id=2096079815]
+position = Vector2(1056.2031, 203)
+shape = SubResource("RectangleShape2D_ftygw")
+debug_color = Color(0.50932586, 0.54469365, 0.5425589, 0.41960785)
+
+[node name="ColorRect" type="ColorRect" parent="kitchen" unique_id=218800099]
+offset_right = 1148.0
+offset_bottom = 164.0
+color = Color(0.5354209, 0.5354209, 0.5354209, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="kitchen" unique_id=411055839]
+offset_left = 965.0
+offset_right = 1148.0
+offset_bottom = 405.0
+color = Color(0.5354209, 0.5354209, 0.5354209, 1)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=451504211]
+position = Vector2(1056.2031, 203)
+script = ExtResource("1_5nsto")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1923021754]
+position = Vector2(-749.7539, -106.5)
+shape = SubResource("RectangleShape2D_t2cgd")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=239529127]
+modulate = Color(0.27022192, 0.27022192, 0.2702219, 1)
+position = Vector2(-751.2031, -104)
+scale = Vector2(2.0390625, 1.578125)
+texture = ExtResource("3_45d1s")
+
+[node name="UI" parent="." unique_id=2068143391 instance=ExtResource("3_p70al")]
+offset_left = 4.0
+offset_top = -32.0
+offset_right = 4.0
+offset_bottom = -32.0
+
+[node name="Player" parent="." unique_id=929582980 instance=ExtResource("4_gjpho")]
+position = Vector2(531, 390)
+
+[node name="GeprekScene" parent="." unique_id=1455135030 instance=ExtResource("2_gjpho")]
+visible = false
+position = Vector2(0, -1)
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

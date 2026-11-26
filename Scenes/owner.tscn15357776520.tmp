@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dsl8ipgpsbtn1"]
+
+[ext_resource type="Script" uid="uid://cj6iati7appp5" path="res://owner.gd" id="1_efvol"]
+[ext_resource type="Texture2D" uid="uid://c5gw04nn3j08l" path="res://icon.svg" id="2_1r321"]
+[ext_resource type="PackedScene" uid="uid://b1gw6h34e2pg2" path="res://Scenes/UI-owner.tscn" id="3_1r321"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ftygw"]
+size = Vector2(137, 128)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1624267807]
+script = ExtResource("1_efvol")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=746702997]
+texture = ExtResource("2_1r321")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1177764501]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_ftygw")
+
+[node name="Control" parent="." unique_id=508468541 instance=ExtResource("3_1r321")]
+visible = false
+offset_left = 13.0
+offset_top = -44.0
+offset_right = 13.0
+offset_bottom = -44.0
+
+[node name="MoodTimer" type="Timer" parent="." unique_id=281907581]

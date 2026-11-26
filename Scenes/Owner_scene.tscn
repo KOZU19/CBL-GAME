@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cj3kuqc6tfw35"]
+
+[ext_resource type="Script" uid="uid://cj6iati7appp5" path="res://owner.gd" id="1_t2dk6"]
+[ext_resource type="Texture2D" uid="uid://c5gw04nn3j08l" path="res://icon.svg" id="2_sxcc2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ftygw"]
+size = Vector2(128, 118)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iyjhp"]
+size = Vector2(201, 189)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1624267807]
+script = ExtResource("1_t2dk6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=746702997]
+texture = ExtResource("2_sxcc2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1177764501]
+position = Vector2(1, -1)
+shape = SubResource("RectangleShape2D_ftygw")
+
+[node name="MoodTimer" type="Timer" parent="." unique_id=281907581]
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1597218301]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=872830806]
+position = Vector2(2.5, -1.5)
+shape = SubResource("RectangleShape2D_iyjhp")

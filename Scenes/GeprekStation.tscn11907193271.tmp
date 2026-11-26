@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://cckfn60snfs0t"]
+
+[ext_resource type="Script" uid="uid://phbt1pncb4ub" path="res://Scenes/GeprekStation.gd" id="1_6kqak"]
+[ext_resource type="Texture2D" uid="uid://c5gw04nn3j08l" path="res://icon.svg" id="2_1sxlr"]
+[ext_resource type="Script" uid="uid://c4sqsosn3pwaj" path="res://Scenes/pestle.gd" id="3_1sxlr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1sxlr"]
+size = Vector2(592.5, 386)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iyjhp"]
+size = Vector2(126, 210)
+
+[node name="Node2D" type="Node2D" unique_id=1455135030]
+script = ExtResource("1_6kqak")
+
+[node name="BG" type="ColorRect" parent="." unique_id=970225987]
+offset_right = 1151.0
+offset_bottom = 640.0
+
+[node name="Button" type="Button" parent="." unique_id=727976658]
+offset_right = 8.0
+offset_bottom = 8.0
+scale = Vector2(2.41, 2.41)
+text = "Back"
+
+[node name="Food" type="Node2D" parent="." unique_id=287465078]
+visible = false
+position = Vector2(642, 306)
+
+[node name="Sprite2D" type="Sprite2D" parent="Food" unique_id=1458478788]
+modulate = Color(0.4724152, 0.47241515, 0.47241515, 1)
+position = Vector2(-116.99996, -2.9999847)
+scale = Vector2(3.9374998, 3.2187502)
+texture = ExtResource("2_1sxlr")
+
+[node name="Plate" type="Node2D" parent="." unique_id=1179507178]
+position = Vector2(642, 306)
+
+[node name="PoundingZone" type="Area2D" parent="Plate" unique_id=931986596]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plate/PoundingZone" unique_id=536478476]
+position = Vector2(-167.25, -15)
+shape = SubResource("RectangleShape2D_1sxlr")
+
+[node name="Sprite2D" type="Sprite2D" parent="Plate" unique_id=2008289404]
+modulate = Color(0.22382358, 0.22382358, 0.22382355, 1)
+position = Vector2(-164, -15.500008)
+scale = Vector2(4.671875, 3.0546875)
+texture = ExtResource("2_1sxlr")
+
+[node name="Pestle" type="Area2D" parent="." unique_id=403271244 node_paths=PackedStringArray("pounding_zone", "chicken_progress_bar")]
+position = Vector2(843, 326)
+script = ExtResource("3_1sxlr")
+pounding_zone = NodePath("../Plate/PoundingZone")
+chicken_progress_bar = NodePath("../CanvasLayer/ProgressBar")
+
+[node name="Sprite2D" type="Sprite2D" parent="Pestle" unique_id=1070177799]
+position = Vector2(13, 14)
+scale = Vector2(0.984375, 1.546875)
+texture = ExtResource("2_1sxlr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pestle" unique_id=779938173]
+position = Vector2(14, 16)
+shape = SubResource("RectangleShape2D_iyjhp")
+debug_color = Color(0.64299417, 0.35987204, 0.95568746, 0.41960785)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=923324696]
+
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer" unique_id=826438968]
+offset_left = 174.0
+offset_top = 562.0
+offset_right = 867.0
+offset_bottom = 589.0
+
+[node name="ProductionCounter" type="Label" parent="CanvasLayer" unique_id=1138144553]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Production: 0"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

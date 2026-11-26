@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://b7avcon5q1h8m"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1459089490]
+
+[node name="ProductionCounter" type="Label" parent="." unique_id=1363628009]
+offset_left = 123.0
+offset_top = 6.0
+offset_right = 227.0
+offset_bottom = 29.0
+text = "Production: 0"
+
+[node name="ShiftTimer" type="Label" parent="." unique_id=626366088]
+offset_left = 123.0
+offset_top = 34.0
+offset_right = 211.0
+offset_bottom = 57.0
+text = "Time: 05:00"
+
+[node name="DailyTarget" type="Label" parent="." unique_id=609547526]
+offset_left = 124.0
+offset_top = 62.0
+offset_right = 255.0
+offset_bottom = 85.0
+text = "DailyTarget: 0/10"
+
+[node name="OwnerMood" type="Control" parent="." unique_id=1135153824]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MoodLabel" type="Label" parent="OwnerMood" unique_id=119187177]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
