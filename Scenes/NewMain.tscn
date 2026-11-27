@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://cjmin8pq8hicj" path="res://Scripts/UI.gd" id="8_3tp62"]
 [ext_resource type="PackedScene" uid="uid://cj3kuqc6tfw35" path="res://Scenes/Owner_scene.tscn" id="9_tsauk"]
 [ext_resource type="PackedScene" uid="uid://b1gw6h34e2pg2" path="res://Scenes/UI-owner.tscn" id="10_lrp6i"]
+[ext_resource type="PackedScene" uid="uid://bym8u7ktqged7" path="res://Scenes/MemoryCard.tscn" id="11_feipq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iyjhp"]
 size = Vector2(1143.625, 158.25)
@@ -104,11 +105,24 @@ position = Vector2(597.25, 408)
 shape = SubResource("RectangleShape2D_y1mlt")
 
 [node name="ActivityMenu" parent="." unique_id=864267715 instance=ExtResource("10_lrp6i")]
-offset_left = 419.0
-offset_top = 176.0
-offset_right = 419.0
-offset_bottom = 176.0
+offset_left = 397.0
+offset_top = 172.0
+offset_right = 397.0
+offset_bottom = 172.0
+
+[node name="MemoryCard" parent="." unique_id=2079124815 instance=ExtResource("11_feipq")]
+offset_left = 397.0
+offset_top = 172.0
+offset_right = 397.0
+offset_bottom = 172.0
+
+[node name="ColorRect" parent="MemoryCard" index="0" unique_id=1405683698]
+offset_left = -402.0
+offset_top = -169.0
+offset_right = 747.0
+offset_bottom = 413.0
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 
 [editable path="UI"]
+[editable path="MemoryCard"]

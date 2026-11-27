@@ -64,3 +64,16 @@ func finish_game():
 	game_over = true
 	status.text = "you found all the pairs!"
 	game_finished.emit(10.0)
+	hide()
+	$"../owner_scene".owner_mood += 10.0
+func reset_game():
+	card_values = [0,0,1,1,2,2]
+	card_values.shuffle()
+	selected_cards.clear()
+	matched_pairs = 0
+	game_over=false
+	for i in range(card_buttons.size()):
+		revealed[i] = false
+		card_buttons[i].texture_normal = card_back
+		card_buttons[i].texture_pressed= card_back
+	status.text="Find all matching pairs!"
