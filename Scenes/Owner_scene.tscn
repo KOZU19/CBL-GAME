@@ -7,7 +7,7 @@
 size = Vector2(128, 118)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iyjhp"]
-size = Vector2(201, 189)
+size = Vector2(181, 166)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1624267807]
 script = ExtResource("1_t2dk6")
@@ -24,5 +24,5 @@ shape = SubResource("RectangleShape2D_ftygw")
 [node name="InteractionArea" type="Area2D" parent="." unique_id=1597218301]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=872830806]
-position = Vector2(2.5, -1.5)
+position = Vector2(2, 5)
 shape = SubResource("RectangleShape2D_iyjhp")

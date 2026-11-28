@@ -15,6 +15,7 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body: CharacterBody2D) -> void:
+	
 	pounding_station.visible = true
 	$"../Player".visible = false
 	owner_scene.visible =false

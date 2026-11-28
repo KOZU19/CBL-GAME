@@ -43,6 +43,7 @@ func _input(event):
 
 
 func _process(delta):
+	
 	if is_dragging:
 		var mouse_pos = get_global_mouse_position()
 		global_position = mouse_pos + mouse_offset

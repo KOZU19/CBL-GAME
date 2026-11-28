@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d28lgos0yimtn" path="res://Scripts/world.gd" id="1_d1ilt"]
 [ext_resource type="Script" uid="uid://bl5hmyaivun41" path="res://Scripts/area_2d.gd" id="2_6iyac"]
-[ext_resource type="Texture2D" uid="uid://c5gw04nn3j08l" path="res://icon.svg" id="3_fdnlq"]
+[ext_resource type="Texture2D" uid="uid://wgrxnxyb0q66" path="res://Assets/Main-BG.png" id="2_d1ilt"]
 [ext_resource type="PackedScene" uid="uid://c5m2qlha15sy0" path="res://Scenes/Player.tscn" id="4_jkdf5"]
 [ext_resource type="PackedScene" uid="uid://ctuorys5rdh32" path="res://Scenes/Pounding.tscn" id="5_wsu2k"]
 [ext_resource type="Script" uid="uid://c284kbqfteth7" path="res://Scripts/interaction_controller.gd" id="6_k12tt"]
@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://bym8u7ktqged7" path="res://Scenes/MemoryCard.tscn" id="11_pdsj5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iyjhp"]
-size = Vector2(1143.625, 158.25)
+size = Vector2(1143.625, 266.125)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ftygw"]
 size = Vector2(191.59375, 398)
@@ -30,10 +30,15 @@ size = Vector2(1341.5, 152)
 [node name="Main" type="Node2D" unique_id=77500670]
 script = ExtResource("1_d1ilt")
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=174148477]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_d1ilt")
+
 [node name="kitchen" type="StaticBody2D" parent="." unique_id=898064931]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="kitchen" unique_id=1474857024]
-position = Vector2(576, 81)
+position = Vector2(576, 134.9375)
 shape = SubResource("RectangleShape2D_iyjhp")
 debug_color = Color(0.50932586, 0.54469365, 0.5425589, 0.41960785)
 
@@ -42,30 +47,13 @@ position = Vector2(1056.2031, 203)
 shape = SubResource("RectangleShape2D_ftygw")
 debug_color = Color(0.50932586, 0.54469365, 0.5425589, 0.41960785)
 
-[node name="ColorRect" type="ColorRect" parent="kitchen" unique_id=218800099]
-offset_right = 1148.0
-offset_bottom = 164.0
-color = Color(0.5354209, 0.5354209, 0.5354209, 1)
-
-[node name="ColorRect2" type="ColorRect" parent="kitchen" unique_id=411055839]
-offset_left = 965.0
-offset_right = 1148.0
-offset_bottom = 405.0
-color = Color(0.5354209, 0.5354209, 0.5354209, 1)
-
 [node name="Area2D" type="Area2D" parent="." unique_id=451504211]
 position = Vector2(1056.2031, 203)
 script = ExtResource("2_6iyac")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1923021754]
-position = Vector2(-749.7539, -106.5)
+position = Vector2(-259.20313, -22)
 shape = SubResource("RectangleShape2D_t2cgd")
-
-[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=239529127]
-modulate = Color(0.27022192, 0.27022192, 0.2702219, 1)
-position = Vector2(-751.2031, -104)
-scale = Vector2(2.0390625, 1.578125)
-texture = ExtResource("3_fdnlq")
 
 [node name="Player" parent="." unique_id=929582980 groups=["Player"] instance=ExtResource("4_jkdf5")]
 position = Vector2(531, 390)
@@ -111,6 +99,7 @@ offset_right = 378.0
 offset_bottom = 165.0
 
 [node name="MemoryCard" parent="." unique_id=2079124815 instance=ExtResource("11_pdsj5")]
+visible = false
 offset_left = 530.0
 offset_top = 288.0
 offset_right = 530.0

@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://ctuorys5rdh32"]
 
 [ext_resource type="Script" uid="uid://phbt1pncb4ub" path="res://Scripts/GeprekStation.gd" id="1_0dloi"]
-[ext_resource type="Texture2D" uid="uid://c5gw04nn3j08l" path="res://icon.svg" id="2_wfiqj"]
+[ext_resource type="Texture2D" uid="uid://tbmwtlnmq7nj" path="res://Assets/TempatUlekan.png" id="2_5qia2"]
+[ext_resource type="Texture2D" uid="uid://c4b3wqlompjyb" path="res://Assets/GeprekBG.png" id="2_yuwf6"]
 [ext_resource type="Script" uid="uid://c4sqsosn3pwaj" path="res://Scripts/pestle_controller.gd" id="3_5qia2"]
+[ext_resource type="Texture2D" uid="uid://c8vb7eucqbb1a" path="res://Assets/Chicken-2.png" id="3_yuwf6"]
+[ext_resource type="Texture2D" uid="uid://clap77am0lj5i" path="res://Assets/Ulekan.png" id="5_5omyx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1sxlr"]
-size = Vector2(592.5, 386)
+size = Vector2(422, 271)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iyjhp"]
 size = Vector2(126, 210)
@@ -13,10 +16,12 @@ size = Vector2(126, 210)
 [node name="Node2D" type="Node2D" unique_id=1455135030]
 script = ExtResource("1_0dloi")
 
-[node name="BG" type="ColorRect" parent="." unique_id=970225987]
-offset_right = 1151.0
-offset_bottom = 640.0
-color = Color(0.55455405, 0.554554, 0.5545539, 1)
+[node name="BG" type="TextureRect" parent="." unique_id=58510641]
+offset_left = -10.0
+offset_top = -13.0
+offset_right = 1141.0
+offset_bottom = 627.0
+texture = ExtResource("2_yuwf6")
 
 [node name="Button" type="Button" parent="." unique_id=727976658]
 offset_right = 8.0
@@ -24,30 +29,28 @@ offset_bottom = 8.0
 scale = Vector2(2.41, 2.41)
 text = "Back"
 
-[node name="Food" type="Node2D" parent="." unique_id=287465078]
-visible = false
-position = Vector2(642, 306)
-
-[node name="Sprite2D" type="Sprite2D" parent="Food" unique_id=1458478788]
-modulate = Color(0.4724152, 0.47241515, 0.47241515, 1)
-position = Vector2(-116.99996, -2.9999847)
-scale = Vector2(3.9374998, 3.2187502)
-texture = ExtResource("2_wfiqj")
-
 [node name="Plate" type="Node2D" parent="." unique_id=1179507178]
 position = Vector2(642, 306)
 
 [node name="PoundingZone" type="Area2D" parent="Plate" unique_id=931986596]
 
+[node name="Sprite2D" type="Sprite2D" parent="Plate/PoundingZone" unique_id=2008289404]
+modulate = Color(0.22382358, 0.22382358, 0.22382355, 1)
+position = Vector2(-151.44803, -27)
+scale = Vector2(0.82543045, 0.582)
+texture = ExtResource("2_5qia2")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Plate/PoundingZone" unique_id=536478476]
-position = Vector2(-167.25, -15)
+position = Vector2(-176, -19)
 shape = SubResource("RectangleShape2D_1sxlr")
 
-[node name="Sprite2D" type="Sprite2D" parent="Plate" unique_id=2008289404]
-modulate = Color(0.22382358, 0.22382358, 0.22382355, 1)
-position = Vector2(-171, -10.000008)
-scale = Vector2(4.671875, 3.0546875)
-texture = ExtResource("2_wfiqj")
+[node name="Food" type="Node2D" parent="." unique_id=287465078]
+position = Vector2(642, 306)
+
+[node name="Sprite2D" type="Sprite2D" parent="Food" unique_id=1458478788]
+position = Vector2(-152, -40)
+scale = Vector2(0.737, 0.618)
+texture = ExtResource("3_yuwf6")
 
 [node name="Pestle" type="Area2D" parent="." unique_id=403271244 node_paths=PackedStringArray("pounding_zone", "chicken_progress_bar")]
 position = Vector2(843, 326)
@@ -56,9 +59,9 @@ pounding_zone = NodePath("../Plate/PoundingZone")
 chicken_progress_bar = NodePath("../ProgressBar")
 
 [node name="Sprite2D" type="Sprite2D" parent="Pestle" unique_id=1070177799]
-position = Vector2(13, 14)
-scale = Vector2(0.984375, 1.546875)
-texture = ExtResource("2_wfiqj")
+position = Vector2(-146, -5)
+scale = Vector2(0.495, 0.41)
+texture = ExtResource("5_5omyx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pestle" unique_id=779938173]
 position = Vector2(14, 16)

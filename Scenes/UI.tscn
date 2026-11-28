@@ -33,3 +33,25 @@ offset_bottom = 40.0
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="Label" type="Label" parent="." unique_id=2073523206]
+visible = false
+offset_left = 394.0
+offset_top = 270.0
+offset_right = 699.0
+offset_bottom = 354.0
+theme_override_font_sizes/font_size = 61
+text = "Time's Up!"
+
+[node name="Day" type="Label" parent="." unique_id=412331173]
+offset_left = 134.0
+offset_top = 94.0
+offset_right = 174.0
+offset_bottom = 117.0
+text = "Day"
+
+[node name="Stock" type="Label" parent="." unique_id=643540165]
+offset_left = 134.0
+offset_top = 130.0
+offset_right = 174.0
+offset_bottom = 153.0

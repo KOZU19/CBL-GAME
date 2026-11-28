@@ -2,12 +2,12 @@ extends Node2D
 var ui
 @onready var pestle: Area2D = $Pestle
 @onready var owner_scene: CharacterBody2D = $"../owner_scene"
-
+signal shift_finished
 var production_count := 0
-var shift_time:= 300.0
+var shift_time:= 150.0
 var shift_running := true
 var daily_target:= 10
-
+var chicken_stock:= 10
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -35,4 +35,15 @@ func update_timer(delta):
 	ui.update_shift_timer(minutes, seconds)
 	if shift_time <= 0.0:
 		shift_running = false
+		shift_finished.emit()
 		print("shift done")
+func reset_daily_production():
+	production_count=0
+func reset_daily_stock():
+	chicken_stock  =10
+func update_stock_ui():
+	if ui!= null:
+		ui.update_stock(chicken_stock)
+func update_stock(value:int):
+	if ui!= null:
+		ui.update_stock(chicken_stock)

@@ -4,8 +4,12 @@ extends CanvasLayer
 @onready var daily_target: Label = $DailyTarget
 @onready var mood_label: Label = $OwnerMood/MoodLabel
 @onready var owner_scene: CharacterBody2D = $"../owner_scene"
+@onready var pounding_station: Node2D = $"../PoundingStation"
+@onready var day: Label = $Day
+@onready var stock: Label = $Stock
 
-
+func update_day(value:int):
+	day.text = "Day"+ str(value)
 func update_production(value:int):
 	production_counter.text = "Production: " + str(value)
 func update_daily_target(value:int, target: int):
@@ -20,3 +24,5 @@ func update_owner_mood(value:float):
 func connect_owner(owner_scene):
 	owner_scene.owner_mood_changed.connect(update_owner_mood)
 	update_owner_mood(owner_scene.owner_mood)
+func _process(delta: float) -> void:
+	pass
