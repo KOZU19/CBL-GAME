@@ -25,7 +25,7 @@ func _process(delta: float) -> void:
 	if owner_mood <= 30.0 and not need_company:
 		need_company  =true
 		owner_needs_company.emit()
-	owner_mood_changed.emit()
+	owner_mood_changed.emit(owner_mood)
 func choose_walk_direction():
 	var directions=[
 		Vector2.UP,

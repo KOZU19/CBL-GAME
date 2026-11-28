@@ -6,6 +6,8 @@ extends Node2D
 @onready var memory_card: Control = $MemoryCard
 var current_day := 1
 var max_days := 5
+const WATCH_TV_SCENE= preload("res://Scenes/WatchTV.tscn")
+var watch_tv_instance: CanvasLayer
 func start_day():
 	ui.update_day(current_day)
 	pounding_station.reset_daily_stock()
@@ -37,7 +39,21 @@ func _on_memory_game_finished(mood_gain: float):
 	owner_scene.owner_mood_changed.emit(owner_scene.owner_mood)
 	memory_card.hide()
 func _on_watch_tv_requested():
-	print("watch tv")
+	if is_instance_valid(watch_tv_instance):
+		return
+	watch_tv_instance = WATCH_TV_SCENE.instantiate()
+	watch_tv_instance.process_mode = Node.PROCESS_MODE_ALWAYS
+	watch_tv_instance.mood_gain_requested.connect(_on_watch_tv_mood_gain)
+	watch_tv_instance.activity_finished.connect(_on_watch_tv_finished)
+	add_child(watch_tv_instance)
+	get_tree().paused = true
+	
+func _on_watch_tv_mood_gain(amount: float):
+	owner_scene.owner_mood = minf(owner_scene.owner_mood + amount, 100.0)
+	owner_scene.owner_mood_changed.emit(owner_scene.owner_mood)
+func _on_watch_tv_finished():
+	get_tree().paused = false
+	watch_tv_instance = null
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass

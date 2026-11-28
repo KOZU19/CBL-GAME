@@ -1,3 +1,50 @@
 [gd_scene format=3 uid="uid://bredgiilia0f0"]
 
-[node name="Node2D" type="Node2D" unique_id=2090741411]
+[ext_resource type="Script" uid="uid://rsj6pt7arsvy" path="res://Scenes/watch_tv.gd" id="1_die2f"]
+
+[node name="WatchTV" type="CanvasLayer" unique_id=340142940]
+script = ExtResource("1_die2f")
+
+[node name="Control" type="Control" parent="." unique_id=2123867711]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=97120198]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.44755095, 0.44755095, 0.44755095, 1)
+
+[node name="Status" type="Label" parent="Control" unique_id=287593038]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 36.0
+offset_right = 64.0
+offset_bottom = 59.0
+text = "Status"
+
+[node name="Timer" type="Label" parent="Control" unique_id=963070595]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 63.0
+offset_right = 130.0
+offset_bottom = 127.0
+text = "Timer"
+
+[node name="Button" type="Button" parent="Control" unique_id=78032231]
+process_mode = 3
+layout_mode = 0
+offset_left = 955.0
+offset_top = 28.0
+offset_right = 1097.0
+offset_bottom = 101.0
+text = "Leave"
+
+[connection signal="pressed" from="Control/Button" to="." method="_on_button_pressed"]
