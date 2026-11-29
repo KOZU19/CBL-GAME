@@ -11,7 +11,7 @@
 size = Vector2(422, 271)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iyjhp"]
-size = Vector2(126, 210)
+size = Vector2(130, 200)
 
 [node name="Node2D" type="Node2D" unique_id=1455135030]
 script = ExtResource("1_0dloi")
@@ -48,7 +48,7 @@ shape = SubResource("RectangleShape2D_1sxlr")
 position = Vector2(642, 306)
 
 [node name="Sprite2D" type="Sprite2D" parent="Food" unique_id=1458478788]
-position = Vector2(-152, -40)
+position = Vector2(-150, -33)
 scale = Vector2(0.737, 0.618)
 texture = ExtResource("3_yuwf6")
 
@@ -59,12 +59,12 @@ pounding_zone = NodePath("../Plate/PoundingZone")
 chicken_progress_bar = NodePath("../ProgressBar")
 
 [node name="Sprite2D" type="Sprite2D" parent="Pestle" unique_id=1070177799]
-position = Vector2(-146, -5)
-scale = Vector2(0.495, 0.41)
+position = Vector2(-170, -12.000015)
+scale = Vector2(0.559132, 0.53216046)
 texture = ExtResource("5_5omyx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pestle" unique_id=779938173]
-position = Vector2(14, 16)
+position = Vector2(12, 11)
 shape = SubResource("RectangleShape2D_iyjhp")
 debug_color = Color(0.64299417, 0.35987204, 0.95568746, 0.41960785)
 

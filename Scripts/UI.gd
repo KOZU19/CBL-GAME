@@ -6,7 +6,9 @@ extends CanvasLayer
 @onready var owner_scene: CharacterBody2D = $"../owner_scene"
 @onready var pounding_station: Node2D = $"../PoundingStation"
 @onready var day: Label = $Day
-@onready var stock: Label = $Stock
+@onready var live_1: Sprite2D = $"HBoxContainer/Live-1"
+@onready var live_2: Sprite2D = $"HBoxContainer/Live-2"
+@onready var live_3: Sprite2D = $"HBoxContainer/Live-3"
 
 func update_day(value:int):
 	day.text = "Day"+ str(value)

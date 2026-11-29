@@ -35,6 +35,7 @@ func update_timer_display() -> void:
 		minutes, seconds
 	]
 func  finish_activity() -> void:
+	print("kelar")
 	if finished:
 		return
 	finished = true

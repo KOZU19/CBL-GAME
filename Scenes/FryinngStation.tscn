@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://p3l387qb3y35"]
+
+[ext_resource type="Texture2D" uid="uid://c4b3wqlompjyb" path="res://Assets/GeprekBG.png" id="1_4iqo2"]
+[ext_resource type="Script" uid="uid://c7nr0h7pi0m4y" path="res://Scenes/frying_station.gd" id="1_mlveq"]
+[ext_resource type="Texture2D" uid="uid://tbmwtlnmq7nj" path="res://Assets/TempatUlekan.png" id="2_mlveq"]
+[ext_resource type="Texture2D" uid="uid://bo06b66s8pbo" path="res://Assets/Card-placeholder/Ayam.png" id="4_mlveq"]
+
+[node name="Control" type="Control" unique_id=2110723877]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mlveq")
+
+[node name="BG" type="TextureRect" parent="." unique_id=838467889]
+modulate = Color(0.5513578, 0.55135787, 0.5513578, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_4iqo2")
+
+[node name="Pan" type="TextureRect" parent="." unique_id=1239681061]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 107.0
+offset_top = 4.0
+offset_right = 107.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.755, 0.755)
+texture = ExtResource("2_mlveq")
+
+[node name="Chicken" type="TextureRect" parent="." unique_id=827332308]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 375.0
+offset_top = 99.0
+offset_right = 1271.0
+offset_bottom = 1499.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.16, 0.16)
+mouse_filter = 0
+texture = ExtResource("4_mlveq")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1369714738]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -27.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Button" type="Button" parent="." unique_id=83142919]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -157.0
+offset_top = -62.5
+offset_bottom = 62.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "Stop"
+
+[node name="Result" type="Label" parent="." unique_id=1215106053]
+layout_mode = 0
+offset_left = 305.0
+offset_top = 10.0
+offset_right = 354.0
+offset_bottom = 33.0
+text = "Result"
+
+[node name="PrepArea" type="Control" parent="." unique_id=1146982661]
+anchors_preset = 0
+offset_left = 117.0
+offset_top = 170.0
+offset_right = 157.0
+offset_bottom = 210.0

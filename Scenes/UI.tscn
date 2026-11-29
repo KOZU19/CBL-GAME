@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://b7avcon5q1h8m"]
 
+[ext_resource type="Texture2D" uid="uid://c5gw04nn3j08l" path="res://icon.svg" id="1_w371h"]
+
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1459089490]
 
 [node name="ProductionCounter" type="Label" parent="." unique_id=1363628009]
@@ -50,8 +52,23 @@ offset_right = 174.0
 offset_bottom = 117.0
 text = "Day"
 
-[node name="Stock" type="Label" parent="." unique_id=643540165]
-offset_left = 134.0
-offset_top = 130.0
-offset_right = 174.0
-offset_bottom = 153.0
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=127184172]
+offset_left = 706.0
+offset_top = 15.0
+offset_right = 956.0
+offset_bottom = 55.0
+
+[node name="Live-1" type="Sprite2D" parent="HBoxContainer" unique_id=1041161531]
+position = Vector2(-7.9999976, 24)
+scale = Vector2(0.5703125, 0.609375)
+texture = ExtResource("1_w371h")
+
+[node name="Live-2" type="Sprite2D" parent="HBoxContainer" unique_id=2052311350]
+position = Vector2(72.00001, 25)
+scale = Vector2(0.5703125, 0.609375)
+texture = ExtResource("1_w371h")
+
+[node name="Live-3" type="Sprite2D" parent="HBoxContainer" unique_id=1624287552]
+position = Vector2(157.00002, 29)
+scale = Vector2(0.5703125, 0.609375)
+texture = ExtResource("1_w371h")
