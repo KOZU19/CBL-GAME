@@ -29,8 +29,8 @@ func update_daily_target(value:int, target: int):
 		daily_target.text = "Daily Target: COMPLETED!"
 	else:
 		daily_target.text = "Daily Target: " + str(value) + " / " + str(target)
-func update_shift_timer(val):
-	$TimeBar.value = val
+#func update_shift_timer(val):
+	#$TimeBar.value = val
 func update_owner_mood(values:float):
 	$MoodPanel/MoodBar.value = int(values)
 	#mood_label.text = "Owner Mood: " + str(int(value))

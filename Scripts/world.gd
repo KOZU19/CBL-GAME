@@ -77,11 +77,11 @@ func _on_watch_tv_finished():
 func _process(delta: float) -> void:
 	pass
 func _on_shift_finished():
-	
+	get_tree().paused = true
 	ui.show_transition(current_day, pounding_station.production_count, pounding_station.daily_target)
 	await get_tree().create_timer(3.0).timeout
 	ui.hide_transition()
-	get_tree().paused = true
+
 	next_day()
 func finish_game():
 	print("5 days completed")

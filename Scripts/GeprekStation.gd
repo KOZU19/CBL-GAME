@@ -36,7 +36,8 @@ func update_timer(delta):
 	shift_time =max(shift_time, 0.0)
 	#var minutes = int(shift_time) / 60
 	#var seconds = int(shift_time) %60
-	ui.update_shift_timer(shift_time)
+	#var timeftb = int(shift_time)
+	#ui.update_shift_timer(timeftb)
 	if shift_time <= 0.0:
 		shift_running = false
 		shift_finished.emit()
