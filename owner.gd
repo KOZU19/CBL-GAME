@@ -2,7 +2,7 @@ extends CharacterBody2D
 signal owner_needs_company
 signal owner_mood_changed(value:float)
 @export var move_speed := 60.0
-@export var mood_decrease_rate := 2.0
+@export var mood_decrease_rate := 5.0
 var owner_mood := 100.0
 var need_company := false
 var walk_dir :=  Vector2.ZERO
@@ -45,3 +45,7 @@ func _on_mood_timeout():
 	owner_mood = maxf(owner_mood - mood_decrease_rate, 0.0)
 	owner_mood_changed.emit(owner_mood)
 	print("owner mood: ", owner_mood)
+func reset_owner_mood():
+	owner_mood = 100.0
+	need_company = false
+	owner_mood_changed.emit(owner_mood)

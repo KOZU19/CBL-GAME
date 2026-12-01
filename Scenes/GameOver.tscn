@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bm76fr16r88my"]
+
+[ext_resource type="Texture2D" uid="uid://c4b3wqlompjyb" path="res://Assets/GeprekBG.png" id="1_m5628"]
+
+[node name="Node2D" type="Control" unique_id=838978573]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=493232278]
+modulate = Color(0.34108615, 0.34108615, 0.34108615, 1)
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 612.0
+texture = ExtResource("1_m5628")
+
+[node name="Label" type="Label" parent="." unique_id=1449191620]
+layout_mode = 0
+offset_left = 419.0
+offset_top = 242.0
+offset_right = 710.0
+offset_bottom = 355.0
+theme_override_font_sizes/font_size = 51
+text = "Game Over!"

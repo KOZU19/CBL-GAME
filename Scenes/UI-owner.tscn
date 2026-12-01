@@ -23,11 +23,6 @@ offset_right = 299.0
 offset_bottom = 150.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_ftygw")
 
-[node name="Panel" type="Panel" parent="Panel" unique_id=613190296]
-layout_mode = 0
-offset_right = 335.0
-offset_bottom = 208.0
-
 [node name="Label" type="Label" parent="Panel" unique_id=1244325196]
 layout_mode = 0
 offset_left = 18.0
@@ -53,3 +48,13 @@ offset_top = 124.0
 offset_right = 311.0
 offset_bottom = 185.0
 text = "Hey, lets watch TV together!"
+
+[node name="Button" type="Button" parent="." unique_id=381325889]
+layout_mode = 0
+offset_left = -45.0
+offset_top = -73.0
+offset_right = -8.0
+offset_bottom = -32.0
+text = "x"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

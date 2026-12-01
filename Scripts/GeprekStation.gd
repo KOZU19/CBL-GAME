@@ -4,7 +4,7 @@ var ui
 @onready var owner_scene: CharacterBody2D = $"../owner_scene"
 signal shift_finished
 var production_count := 0
-var shift_time:= 150.0
+var shift_time:= 90.0
 var shift_running := true
 var daily_target := 10
 var daily_targets:= [5, 8, 12, 15, 20]
@@ -34,9 +34,9 @@ func update_timer(delta):
 		return
 	shift_time -= delta
 	shift_time =max(shift_time, 0.0)
-	var minutes = int(shift_time) / 60
-	var seconds = int(shift_time) %60
-	ui.update_shift_timer(minutes, seconds)
+	#var minutes = int(shift_time) / 60
+	#var seconds = int(shift_time) %60
+	ui.update_shift_timer(shift_time)
 	if shift_time <= 0.0:
 		shift_running = false
 		shift_finished.emit()
@@ -48,5 +48,5 @@ func set_daily_target(day:int):
 	daily_target = daily_targets[day-1]
 	ui.update_daily_target(production_count, daily_target)
 func reset_daily_shift():
-	shift_time = 150.0
+	shift_time = 15.0
 	shift_running = true

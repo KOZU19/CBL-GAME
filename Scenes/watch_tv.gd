@@ -44,4 +44,5 @@ func  finish_activity() -> void:
 
 
 func _on_button_pressed() -> void:
-	pass # Replace with function body.
+	pass
+	#queue_free()
