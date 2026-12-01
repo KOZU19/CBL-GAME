@@ -15,6 +15,10 @@
 [ext_resource type="PackedScene" uid="uid://bym8u7ktqged7" path="res://Scenes/MemoryCard.tscn" id="11_feipq"]
 [ext_resource type="AudioStream" uid="uid://odpoiteej38v" path="res://Assets/hitslab-soft-background-626448.mp3" id="14_04cdr"]
 [ext_resource type="Texture2D" uid="uid://dvb64c02abyha" path="res://Assets/Untitled228_20261202012554.png" id="15_catxr"]
+[ext_resource type="Script" uid="uid://beno3gqpb6m46" path="res://Scenes/info.gd" id="16_2xr2y"]
+[ext_resource type="Texture2D" uid="uid://deffiw4575hw2" path="res://Assets/Untitled218_20261201150737.png" id="17_11dvp"]
+[ext_resource type="Texture2D" uid="uid://ck12iwvgspiaw" path="res://Assets/Untitled218_20261201140546(1).png" id="18_ucp47"]
+[ext_resource type="Script" uid="uid://dyogogbxbiqvx" path="res://Scenes/texture_button.gd" id="19_11dvp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iyjhp"]
 size = Vector2(1143.625, 158.25)
@@ -39,6 +43,12 @@ texture = ExtResource("11_04cdr")
 expand_margin_left = 13.0
 expand_margin_right = 13.0
 expand_margin_bottom = 38.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xjg7p"]
+texture = ExtResource("17_11dvp")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iyjhp"]
+texture = ExtResource("18_ucp47")
 
 [node name="Main" type="Node2D" unique_id=77500670]
 script = ExtResource("1_642dx")
@@ -73,6 +83,12 @@ offset_right = 1148.0
 offset_bottom = 405.0
 color = Color(0.5354209, 0.5354209, 0.5354209, 1)
 
+[node name="Circle2" type="Sprite2D" parent="." unique_id=1425025641]
+modulate = Color(1, 0.0627451, 1, 0.5294118)
+position = Vector2(729, 192)
+scale = Vector2(0.94421566, 1.0068182)
+texture = ExtResource("15_catxr")
+
 [node name="Area2D" type="Area2D" parent="." unique_id=451504211]
 position = Vector2(1056.2031, 203)
 script = ExtResource("1_478pk")
@@ -104,10 +120,10 @@ script = ExtResource("8_3tp62")
 position = Vector2(117, 576)
 
 [node name="ProductionCounter" parent="UI" index="3" unique_id=1363628009]
-offset_left = 38.0
-offset_top = 547.0
-offset_right = 142.0
-offset_bottom = 570.0
+offset_left = 43.0
+offset_top = 552.0
+offset_right = 147.0
+offset_bottom = 575.0
 theme_override_colors/font_color = Color(0.186459, 0.18645903, 0.18645903, 1)
 
 [node name="DailyTarget" parent="UI" index="5" unique_id=609547526]
@@ -117,25 +133,7 @@ offset_right = 176.0
 offset_bottom = 599.0
 theme_override_colors/font_color = Color(0.10524041, 0.10524041, 0.1052404, 1)
 
-[node name="Label2" parent="UI" index="10" unique_id=1106347482]
-offset_left = 14.0
-offset_top = 137.0
-offset_right = 628.0
-offset_bottom = 220.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 16
-text = "Pak Kiyo might need some company.
-Press E near Pak Kiyo to spent time with him.
-You can only interact with him when his bar is below 70%!"
-
-[node name="Label4" type="Label" parent="UI" unique_id=188106304]
-offset_left = 59.0
-offset_top = 524.0
-offset_right = 157.0
-offset_bottom = 547.0
-text = "Today's Task"
-
-[node name="MoodPanel" parent="UI" index="17" unique_id=1115132776]
+[node name="MoodPanel" parent="UI" index="15" unique_id=1115132776]
 offset_top = 552.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_catxr")
 
@@ -144,6 +142,7 @@ offset_left = 128.0
 offset_top = 45.0
 offset_right = 376.0
 offset_bottom = 74.0
+show_percentage = true
 
 [node name="Label" parent="UI/MoodPanel" index="1" unique_id=1074405412]
 offset_left = 136.0
@@ -154,22 +153,35 @@ offset_bottom = 55.0
 [node name="Live-5" parent="UI/MoodPanel" index="2" unique_id=1692377279]
 position = Vector2(77.999985, 49.00001)
 
-[node name="Transition" parent="UI" index="18" unique_id=630841907]
+[node name="Transition" parent="UI" index="16" unique_id=630841907]
 offset_left = 51.0
 offset_top = -3.0
 offset_right = 51.0
 offset_bottom = -3.0
 
+[node name="Panel2" type="Panel" parent="UI" unique_id=1490400014]
+offset_left = 40.0
+offset_top = 524.0
+offset_right = 171.0
+offset_bottom = 551.0
+
+[node name="Label4" type="Label" parent="UI" unique_id=188106304]
+offset_left = 59.0
+offset_top = 524.0
+offset_right = 157.0
+offset_bottom = 547.0
+text = "Today's Task"
+
 [node name="Label3" type="Label" parent="UI" unique_id=766151910]
-offset_left = 243.0
-offset_top = 36.000004
-offset_right = 971.0
-offset_bottom = 119.0
+offset_left = 141.0
+offset_top = 37.0
+offset_right = 869.0
+offset_bottom = 120.0
 scale = Vector2(1.0918888, 1.1584308)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 17
-text = "It's your shift to prepare the chicken, 
-do crush some chicken on the geprek station there!"
+text = "It's your shift to prepare the chicken, do crush some chicken!
+But don't forget to accompany Pak Kiyo too!"
 
 [node name="owner_scene" parent="." unique_id=1624267807 instance=ExtResource("9_tsauk")]
 position = Vector2(858, 568)
@@ -190,10 +202,10 @@ position = Vector2(597.25, 408)
 shape = SubResource("RectangleShape2D_y1mlt")
 
 [node name="ActivityMenu" parent="." unique_id=864267715 instance=ExtResource("10_lrp6i")]
-offset_left = 397.0
-offset_top = 172.0
-offset_right = 397.0
-offset_bottom = 172.0
+offset_left = 391.0
+offset_top = 275.0
+offset_right = 391.0
+offset_bottom = 275.0
 
 [node name="Panel" parent="ActivityMenu" index="0" unique_id=1206066851]
 offset_left = -23.0
@@ -239,19 +251,86 @@ offset_bottom = 413.0
 stream = ExtResource("14_04cdr")
 autoplay = true
 
-[node name="Circle2" type="Sprite2D" parent="." unique_id=1425025641]
-modulate = Color(1, 0.0627451, 1, 0.5294118)
-position = Vector2(729, 192)
-scale = Vector2(0.94421566, 1.0068182)
-texture = ExtResource("15_catxr")
-
 [node name="Panel" type="Panel" parent="." unique_id=1554051952]
 offset_left = 76.0
 offset_top = 807.0
 offset_right = 116.0
 offset_bottom = 847.0
 
+[node name="Info" type="Node2D" parent="." unique_id=152616393]
+visible = false
+position = Vector2(57, 85)
+script = ExtResource("16_2xr2y")
+
+[node name="Panel2" type="Panel" parent="Info" unique_id=748439460]
+modulate = Color(0.9841847, 0.9848209, 0.997662, 1)
+offset_left = -15.0
+offset_top = 5.0
+offset_right = 853.0
+offset_bottom = 510.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_xjg7p")
+
+[node name="Label5" type="Label" parent="Info" unique_id=1110949272]
+offset_left = 151.0
+offset_top = 178.0
+offset_right = 792.0
+offset_bottom = 306.0
+theme_override_colors/font_color = Color(0.04395193, 0.04395193, 0.04395192, 1)
+theme_override_font_sizes/font_size = 21
+text = "Pak Kiyo might need some company.
+Press E near Pak Kiyo to spent time with him.
+You can only interact with him when his bar is below 70%!"
+
+[node name="Button" type="Button" parent="Info" unique_id=2042446448]
+offset_left = 333.0
+offset_top = 356.0
+offset_right = 521.0
+offset_bottom = 427.0
+theme_override_font_sizes/font_size = 25
+text = "Close"
+
+[node name="Panel" type="Panel" parent="Info" unique_id=1341897376]
+offset_left = 226.0
+offset_top = 59.0
+offset_right = 599.0
+offset_bottom = 176.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_iyjhp")
+
+[node name="Label" type="Label" parent="Info/Panel" unique_id=166763785]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 36.0
+offset_right = 277.0
+offset_bottom = 86.0
+theme_override_font_sizes/font_size = 36
+text = "Information"
+
+[node name="Button" type="Button" parent="." unique_id=1309362337]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=2132347435]
+offset_left = 11.0
+offset_top = 150.0
+offset_right = 207.0
+offset_bottom = 307.0
+scale = Vector2(0.55, 0.55)
+texture_normal = ExtResource("11_04cdr")
+script = ExtResource("19_11dvp")
+
+[node name="Label" type="Label" parent="TextureButton" unique_id=475516938]
+layout_mode = 0
+offset_left = 54.545456
+offset_top = 43.63636
+offset_right = 134.54546
+offset_bottom = 101.63636
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "Info"
+
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
+[connection signal="pressed" from="Info/Button" to="Info" method="_on_button_pressed"]
+[connection signal="pressed" from="TextureButton" to="TextureButton" method="_on_pressed"]
 
 [editable path="PoundingStation"]
 [editable path="UI"]

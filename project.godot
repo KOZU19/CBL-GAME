@@ -71,6 +71,7 @@ glossary/default_case_sensitive=true
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/icon="uid://dym3v73mtg2l8"
 
 [editor_plugins]
 

@@ -100,15 +100,6 @@ theme_override_colors/font_color = Color(0.24121672, 0.084515445, 0.30693477, 1)
 theme_override_font_sizes/font_size = 24
 text = "Day"
 
-[node name="Label2" type="Label" parent="." unique_id=1106347482]
-offset_left = 415.0
-offset_top = 54.0
-offset_right = 887.0
-offset_bottom = 137.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 22
-text = "Press E near Pak Kiyo to spent time with him"
-
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=127184172]
 offset_left = 706.0
 offset_top = 15.0

@@ -27,8 +27,10 @@ offset_bottom = 627.0
 texture = ExtResource("2_yuwf6")
 
 [node name="Button" type="Button" parent="." unique_id=727976658]
-offset_right = 8.0
-offset_bottom = 8.0
+offset_left = 4.0
+offset_top = 227.0
+offset_right = 49.0
+offset_bottom = 258.0
 scale = Vector2(2.41, 2.41)
 text = "Back"
 
