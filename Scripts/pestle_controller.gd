@@ -2,7 +2,8 @@ extends Area2D
 class_name pestle_controller
 signal chicken_finished
 @export var pounding_zone: Area2D
-
+@export var chicken_Sprite: Sprite2D
+@export var chicken_stage: Array[Texture2D]
 var home_position: Vector2
 var is_dragging := false
 var mouse_offset := Vector2.ZERO
@@ -43,7 +44,6 @@ func _input(event):
 
 
 func _process(delta):
-	
 	if is_dragging:
 		var mouse_pos = get_global_mouse_position()
 		global_position = mouse_pos + mouse_offset
@@ -55,6 +55,7 @@ func _process(delta):
 				chicken_progress += progress_per_second * delta
 				chicken_progress = minf(chicken_progress, 100.0)
 				chicken_progress_bar.value = chicken_progress
+				update_chicken_appearance()
 				if chicken_progress >= 100.0:
 					chicken_completed = true
 					chicken_finished.emit()
@@ -92,3 +93,12 @@ func return_home():
 		chicken_progress = 0.0 
 		chicken_progress_bar.value = 0.0
 		chicken_completed = false
+func update_chicken_appearance():
+	var stage = 0
+	if chicken_progress >= 70:
+		stage = 3
+	elif chicken_progress >=40:
+		stage = 2
+	elif chicken_progress >= 15:
+		stage = 1
+	chicken_Sprite.texture = chicken_stage[stage]

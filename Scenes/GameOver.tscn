@@ -1,23 +1,13 @@
 [gd_scene format=3 uid="uid://bm76fr16r88my"]
 
-[ext_resource type="Texture2D" uid="uid://c4b3wqlompjyb" path="res://Assets/GeprekBG.png" id="1_m5628"]
+[ext_resource type="Script" uid="uid://bo731n3oc4y8v" path="res://Scenes/game_over.gd" id="1_k52d1"]
+[ext_resource type="AudioStream" uid="uid://odpoiteej38v" path="res://Assets/hitslab-soft-background-626448.mp3" id="3_ktc4i"]
 
 [node name="Node2D" type="Control" unique_id=838978573]
 layout_mode = 3
 anchors_preset = 0
+script = ExtResource("1_k52d1")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=493232278]
-modulate = Color(0.34108615, 0.34108615, 0.34108615, 1)
-layout_mode = 0
-offset_right = 1152.0
-offset_bottom = 612.0
-texture = ExtResource("1_m5628")
-
-[node name="Label" type="Label" parent="." unique_id=1449191620]
-layout_mode = 0
-offset_left = 419.0
-offset_top = 242.0
-offset_right = 710.0
-offset_bottom = 355.0
-theme_override_font_sizes/font_size = 51
-text = "Game Over!"
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1978027990]
+stream = ExtResource("3_ktc4i")
+autoplay = true

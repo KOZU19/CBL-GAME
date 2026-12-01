@@ -8,11 +8,13 @@
 [ext_resource type="PackedScene" uid="uid://ctuorys5rdh32" path="res://Scenes/Pounding.tscn" id="5_478pk"]
 [ext_resource type="Script" uid="uid://c284kbqfteth7" path="res://Scripts/interaction_controller.gd" id="6_642dx"]
 [ext_resource type="Script" uid="uid://cjmin8pq8hicj" path="res://Scripts/UI.gd" id="8_3tp62"]
+[ext_resource type="Texture2D" uid="uid://qjasky57euo4" path="res://Assets/Untitled218_20261201135850.png" id="9_catxr"]
 [ext_resource type="PackedScene" uid="uid://cj3kuqc6tfw35" path="res://Scenes/Owner_scene.tscn" id="9_tsauk"]
 [ext_resource type="PackedScene" uid="uid://b1gw6h34e2pg2" path="res://Scenes/UI-owner.tscn" id="10_lrp6i"]
+[ext_resource type="Texture2D" uid="uid://cv770f5q0rmje" path="res://Assets/Untitled218_20261201140406.png" id="11_04cdr"]
 [ext_resource type="PackedScene" uid="uid://bym8u7ktqged7" path="res://Scenes/MemoryCard.tscn" id="11_feipq"]
-[ext_resource type="PackedScene" uid="uid://bm76fr16r88my" path="res://Scenes/GameOver.tscn" id="12_loqvx"]
-[ext_resource type="PackedScene" uid="uid://ck5kfbtrebali" path="res://Scenes/GameWin.tscn" id="13_s8kmm"]
+[ext_resource type="AudioStream" uid="uid://odpoiteej38v" path="res://Assets/hitslab-soft-background-626448.mp3" id="14_04cdr"]
+[ext_resource type="Texture2D" uid="uid://dvb64c02abyha" path="res://Assets/Untitled228_20261202012554.png" id="15_catxr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iyjhp"]
 size = Vector2(1143.625, 158.25)
@@ -23,11 +25,20 @@ size = Vector2(191.59375, 398)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t2cgd"]
 size = Vector2(237.10156, 182.5)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_catxr"]
+texture = ExtResource("9_catxr")
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wbk04"]
 size = Vector2(76, 588)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y1mlt"]
 size = Vector2(1341.5, 152)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qwshj"]
+texture = ExtResource("11_04cdr")
+expand_margin_left = 13.0
+expand_margin_right = 13.0
+expand_margin_bottom = 38.0
 
 [node name="Main" type="Node2D" unique_id=77500670]
 script = ExtResource("1_642dx")
@@ -77,6 +88,9 @@ position = Vector2(531, 390)
 visible = false
 position = Vector2(0, -1)
 
+[node name="ProgressBar" parent="PoundingStation" index="5" unique_id=826438968]
+show_percentage = false
+
 [node name="InteractionController" type="Node" parent="." unique_id=1007645329 node_paths=PackedStringArray("player_scene", "owner_scene", "activity_menu")]
 script = ExtResource("6_642dx")
 player_scene = NodePath("../Player")
@@ -86,16 +100,76 @@ activity_menu = NodePath("../ActivityMenu")
 [node name="UI" parent="." unique_id=1019017415 instance=ExtResource("3_hw4rv")]
 script = ExtResource("8_3tp62")
 
-[node name="Transition" parent="UI" index="9" unique_id=630841907]
-offset_left = -70.0
-offset_top = 2.0
-offset_right = -70.0
-offset_bottom = 2.0
+[node name="Sprite2D2" parent="UI" index="2" unique_id=702425507]
+position = Vector2(117, 576)
 
-[node name="TimeBar" parent="UI" index="11" unique_id=1843385744]
-max_value = 90.0
-value = 90.0
-fill_mode = 1
+[node name="ProductionCounter" parent="UI" index="3" unique_id=1363628009]
+offset_left = 38.0
+offset_top = 547.0
+offset_right = 142.0
+offset_bottom = 570.0
+theme_override_colors/font_color = Color(0.186459, 0.18645903, 0.18645903, 1)
+
+[node name="DailyTarget" parent="UI" index="5" unique_id=609547526]
+offset_left = 45.0
+offset_top = 576.0
+offset_right = 176.0
+offset_bottom = 599.0
+theme_override_colors/font_color = Color(0.10524041, 0.10524041, 0.1052404, 1)
+
+[node name="Label2" parent="UI" index="10" unique_id=1106347482]
+offset_left = 14.0
+offset_top = 137.0
+offset_right = 628.0
+offset_bottom = 220.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "Pak Kiyo might need some company.
+Press E near Pak Kiyo to spent time with him.
+You can only interact with him when his bar is below 70%!"
+
+[node name="Label4" type="Label" parent="UI" unique_id=188106304]
+offset_left = 59.0
+offset_top = 524.0
+offset_right = 157.0
+offset_bottom = 547.0
+text = "Today's Task"
+
+[node name="MoodPanel" parent="UI" index="17" unique_id=1115132776]
+offset_top = 552.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_catxr")
+
+[node name="MoodBar" parent="UI/MoodPanel" index="0" unique_id=983184187]
+offset_left = 128.0
+offset_top = 45.0
+offset_right = 376.0
+offset_bottom = 74.0
+
+[node name="Label" parent="UI/MoodPanel" index="1" unique_id=1074405412]
+offset_left = 136.0
+offset_top = 16.0
+offset_right = 309.0
+offset_bottom = 55.0
+
+[node name="Live-5" parent="UI/MoodPanel" index="2" unique_id=1692377279]
+position = Vector2(77.999985, 49.00001)
+
+[node name="Transition" parent="UI" index="18" unique_id=630841907]
+offset_left = 51.0
+offset_top = -3.0
+offset_right = 51.0
+offset_bottom = -3.0
+
+[node name="Label3" type="Label" parent="UI" unique_id=766151910]
+offset_left = 243.0
+offset_top = 36.000004
+offset_right = 971.0
+offset_bottom = 119.0
+scale = Vector2(1.0918888, 1.1584308)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 17
+text = "It's your shift to prepare the chicken, 
+do crush some chicken on the geprek station there!"
 
 [node name="owner_scene" parent="." unique_id=1624267807 instance=ExtResource("9_tsauk")]
 position = Vector2(858, 568)
@@ -121,12 +195,39 @@ offset_top = 172.0
 offset_right = 397.0
 offset_bottom = 172.0
 
+[node name="Panel" parent="ActivityMenu" index="0" unique_id=1206066851]
+offset_left = -23.0
+offset_top = -51.0
+offset_right = 313.0
+offset_bottom = 158.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_qwshj")
+
+[node name="Label" parent="ActivityMenu/Panel" index="0" unique_id=1244325196]
+offset_left = 30.0
+offset_top = 58.0
+offset_right = 319.0
+offset_bottom = 111.0
+theme_override_font_sizes/font_size = 14
+
+[node name="PlayCardButton" parent="ActivityMenu/Panel" index="1" unique_id=258822143]
+offset_left = 48.0
+offset_top = 89.0
+offset_right = 283.0
+offset_bottom = 131.0
+theme_override_font_sizes/font_size = 17
+
+[node name="WatchTV" parent="ActivityMenu/Panel" index="2" unique_id=1178535470]
+offset_left = 47.0
+offset_top = 144.0
+offset_right = 286.0
+offset_bottom = 191.0
+
 [node name="MemoryCard" parent="." unique_id=2079124815 instance=ExtResource("11_feipq")]
 visible = false
-offset_left = 397.0
-offset_top = 172.0
-offset_right = 397.0
-offset_bottom = 172.0
+offset_left = 760.0
+offset_top = 416.0
+offset_right = 760.0
+offset_bottom = 416.0
 
 [node name="ColorRect" parent="MemoryCard" index="0" unique_id=1405683698]
 offset_left = -402.0
@@ -134,19 +235,27 @@ offset_top = -169.0
 offset_right = 747.0
 offset_bottom = 413.0
 
-[node name="GameOver" parent="." unique_id=838978573 instance=ExtResource("12_loqvx")]
-offset_left = -39.0
-offset_top = 30.0
-offset_right = -39.0
-offset_bottom = 30.0
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2113709519]
+stream = ExtResource("14_04cdr")
+autoplay = true
 
-[node name="GameWin" parent="." unique_id=551864372 instance=ExtResource("13_s8kmm")]
-visible = false
+[node name="Circle2" type="Sprite2D" parent="." unique_id=1425025641]
+modulate = Color(1, 0.0627451, 1, 0.5294118)
+position = Vector2(729, 192)
+scale = Vector2(0.94421566, 1.0068182)
+texture = ExtResource("15_catxr")
+
+[node name="Panel" type="Panel" parent="." unique_id=1554051952]
+offset_left = 76.0
+offset_top = 807.0
+offset_right = 116.0
+offset_bottom = 847.0
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 
 [editable path="PoundingStation"]
 [editable path="UI"]
 [editable path="UI/Transition"]
+[editable path="owner_scene"]
 [editable path="ActivityMenu"]
 [editable path="MemoryCard"]

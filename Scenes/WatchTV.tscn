@@ -1,6 +1,38 @@
 [gd_scene format=3 uid="uid://bredgiilia0f0"]
 
 [ext_resource type="Script" uid="uid://rsj6pt7arsvy" path="res://Scenes/watch_tv.gd" id="1_die2f"]
+[ext_resource type="Texture2D" uid="uid://dyq87k20236wj" path="res://Assets/TV1.png" id="2_cpfe1"]
+[ext_resource type="Texture2D" uid="uid://bm3g0rg5dgrx8" path="res://Assets/TV2.png" id="3_ujh60"]
+[ext_resource type="Texture2D" uid="uid://dvybkylgkwf1h" path="res://Assets/TV3.png" id="4_kimbi"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iyjhp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_cpfe1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_cpfe1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_cpfe1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_cpfe1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ujh60")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_kimbi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ujh60")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="WatchTV" type="CanvasLayer" unique_id=340142940]
 script = ExtResource("1_die2f")
@@ -22,20 +54,25 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.44755095, 0.44755095, 0.44755095, 1)
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Control" unique_id=1871076308]
+position = Vector2(575, 324)
+sprite_frames = SubResource("SpriteFrames_iyjhp")
+frame_progress = 0.70662713
+
 [node name="Status" type="Label" parent="Control" unique_id=287593038]
 layout_mode = 0
-offset_left = 15.0
-offset_top = 36.0
-offset_right = 64.0
-offset_bottom = 59.0
+offset_left = 964.0
+offset_top = 546.0
+offset_right = 1013.0
+offset_bottom = 569.0
 text = "Status"
 
 [node name="Timer" type="Label" parent="Control" unique_id=963070595]
 layout_mode = 0
-offset_left = 10.0
-offset_top = 63.0
-offset_right = 130.0
-offset_bottom = 127.0
+offset_left = 959.0
+offset_top = 573.0
+offset_right = 1079.0
+offset_bottom = 637.0
 text = "Timer"
 
 [node name="Button" type="Button" parent="Control" unique_id=78032231]

@@ -15,9 +15,12 @@ func open_menu():
 func close_menu():
 	hide()
 func _on_play_card_pressed():
+	
 	close_menu()
+	$"../owner_scene".owner_mood += 60.0
 	play_cards_requested.emit()
 func _on_watch_tv_pressed():
+	$"../owner_scene".owner_mood += 5
 	close_menu()
 	watch_tv_requested.emit()
 # Called every frame. 'delta' is the elapsed time since the previous frame.

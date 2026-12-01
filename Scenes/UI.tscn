@@ -1,18 +1,49 @@
 [gd_scene format=3 uid="uid://b7avcon5q1h8m"]
 
-[ext_resource type="Texture2D" uid="uid://c5gw04nn3j08l" path="res://icon.svg" id="1_w371h"]
+[ext_resource type="Texture2D" uid="uid://qbocycobusdx" path="res://Assets/Untitled218_20261201135933.png" id="1_qwshj"]
+[ext_resource type="Texture2D" uid="uid://8bxs5k2stbog" path="res://Assets/Untitled228_20261202012329.png" id="1_xjg7p"]
+[ext_resource type="Texture2D" uid="uid://bt01ym7d5vogh" path="res://Assets/Untitled218_20261201135836.png" id="2_48q88"]
 [ext_resource type="PackedScene" uid="uid://dcl1ebs7meg5q" path="res://Scenes/DayTransition.tscn" id="2_nxvpl"]
+[ext_resource type="Texture2D" uid="uid://qjasky57euo4" path="res://Assets/Untitled218_20261201135850.png" id="3_xjg7p"]
+[ext_resource type="Texture2D" uid="uid://bw0q1a7a00rkv" path="res://Assets/Untitled217_20261201115418.png" id="4_mg6lk"]
+[ext_resource type="Texture2D" uid="uid://dym3v73mtg2l8" path="res://Assets/icon.png" id="6_48q88"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iyjhp"]
-bg_color = Color(0.9031548, 0.4537446, 0.2747226, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iyjhp"]
+texture = ExtResource("3_xjg7p")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ftygw"]
+bg_color = Color(0.2022601, 0.42939824, 0.36688888, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sxb6c"]
+texture = ExtResource("2_48q88")
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1459089490]
 
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1928386609]
+position = Vector2(582, 367.27884)
+scale = Vector2(0.99788433, 1.122596)
+texture = ExtResource("1_xjg7p")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=17444002]
+position = Vector2(70.00001, 70)
+scale = Vector2(0.8065327, 0.8974359)
+texture = ExtResource("1_qwshj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=702425507]
+position = Vector2(272.98117, 109.44551)
+scale = Vector2(1.1270063, 1.3894076)
+texture = ExtResource("2_48q88")
+
 [node name="ProductionCounter" type="Label" parent="." unique_id=1363628009]
-offset_left = 132.0
-offset_top = 40.0
-offset_right = 236.0
-offset_bottom = 63.0
+offset_left = 193.0
+offset_top = 73.0
+offset_right = 297.0
+offset_bottom = 96.0
 text = "Production: 0"
 
 [node name="ShiftTimer" type="Label" parent="." unique_id=626366088]
@@ -24,10 +55,10 @@ offset_bottom = 91.0
 text = "Time: 05:00"
 
 [node name="DailyTarget" type="Label" parent="." unique_id=609547526]
-offset_left = 139.0
-offset_top = 75.0
-offset_right = 270.0
-offset_bottom = 98.0
+offset_left = 202.0
+offset_top = 101.0
+offset_right = 333.0
+offset_bottom = 124.0
 text = "DailyTarget: 0/10"
 
 [node name="OwnerMood" type="Control" parent="." unique_id=1135153824]
@@ -52,11 +83,31 @@ theme_override_font_sizes/font_size = 61
 text = "Time's Up!"
 
 [node name="Day" type="Label" parent="." unique_id=412331173]
-offset_left = 25.0
-offset_top = 34.0
-offset_right = 65.0
-offset_bottom = 57.0
+offset_left = 62.0
+offset_top = 58.0
+offset_right = 106.0
+offset_bottom = 92.0
+theme_override_colors/font_color = Color(0.24121672, 0.084515445, 0.30693477, 1)
+theme_override_font_sizes/font_size = 24
+text = "1"
+
+[node name="Day2" type="Label" parent="." unique_id=1553105109]
+offset_left = 49.0
+offset_top = 21.0
+offset_right = 93.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(0.24121672, 0.084515445, 0.30693477, 1)
+theme_override_font_sizes/font_size = 24
 text = "Day"
+
+[node name="Label2" type="Label" parent="." unique_id=1106347482]
+offset_left = 415.0
+offset_top = 54.0
+offset_right = 887.0
+offset_bottom = 137.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Press E near Pak Kiyo to spent time with him"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=127184172]
 offset_left = 706.0
@@ -75,15 +126,40 @@ offset_bottom = 61.0
 [node name="Panel" type="Panel" parent="OwnerNotif" unique_id=1309720584]
 layout_mode = 0
 offset_left = 753.0
-offset_top = 350.0
-offset_right = 1162.0
+offset_top = 338.0
+offset_right = 1161.0
 offset_bottom = 476.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_iyjhp")
 
 [node name="Label" type="Label" parent="OwnerNotif/Panel" unique_id=1193238649]
 layout_mode = 0
-offset_right = 108.0
-offset_bottom = 63.0
-text = "Need company!"
+offset_left = 115.0
+offset_top = 53.0
+offset_right = 383.0
+offset_bottom = 116.0
+text = "Suminah, i feel really lonely.
+Can you accompany me?"
+
+[node name="Live-4" type="Sprite2D" parent="OwnerNotif/Panel" unique_id=77447648]
+position = Vector2(75.000015, 68)
+scale = Vector2(0.57031256, 0.609375)
+texture = ExtResource("4_mg6lk")
+
+[node name="Panel" type="Panel" parent="OwnerNotif/Panel" unique_id=823952261]
+layout_mode = 0
+offset_left = 111.0
+offset_top = 23.0
+offset_right = 311.0
+offset_bottom = 52.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ftygw")
+
+[node name="Label" type="Label" parent="OwnerNotif/Panel/Panel" unique_id=1584111144]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 1.0
+offset_right = 81.0
+offset_bottom = 24.0
+text = "Pak Kiyo"
 
 [node name="Lives" type="Node2D" parent="." unique_id=1761681961]
 position = Vector2(698, 39)
@@ -92,17 +168,55 @@ scale = Vector2(0.5703125, 0.609375)
 [node name="Live-1" type="Sprite2D" parent="Lives" unique_id=1041161531]
 position = Vector2(417.31506, 8.205129)
 scale = Vector2(1.0000001, 1)
-texture = ExtResource("1_w371h")
+texture = ExtResource("4_mg6lk")
 
 [node name="Live-2" type="Sprite2D" parent="Lives" unique_id=2052311350]
-position = Vector2(554.08215, 6.5641003)
+position = Vector2(554.08215, 9.846191)
 scale = Vector2(1.0000001, 1)
-texture = ExtResource("1_w371h")
+texture = ExtResource("4_mg6lk")
 
 [node name="Live-3" type="Sprite2D" parent="Lives" unique_id=1624287552]
 position = Vector2(697.86304, 4.9230804)
 scale = Vector2(1.0000001, 1)
-texture = ExtResource("1_w371h")
+texture = ExtResource("4_mg6lk")
+
+[node name="Timer" type="Timer" parent="." unique_id=245080067]
+
+[node name="TimeBar" type="ProgressBar" parent="." unique_id=1843385744]
+offset_left = 173.0
+offset_top = 12.0
+offset_right = 900.0
+offset_bottom = 39.0
+
+[node name="MoodPanel" type="Panel" parent="." unique_id=1115132776]
+offset_left = 735.0
+offset_top = 514.0
+offset_right = 1156.0
+offset_bottom = 648.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_sxb6c")
+
+[node name="MoodBar" type="ProgressBar" parent="MoodPanel" unique_id=983184187]
+layout_mode = 0
+offset_left = 91.0
+offset_top = 77.0
+offset_right = 339.0
+offset_bottom = 106.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="MoodPanel" unique_id=1074405412]
+layout_mode = 0
+offset_left = 158.0
+offset_top = 33.0
+offset_right = 331.0
+offset_bottom = 72.0
+theme_override_colors/font_color = Color(0.09009846, 0.09009849, 0.09009848, 1)
+theme_override_font_sizes/font_size = 22
+text = "Pak Kiyo's Mood"
+
+[node name="Live-5" type="Sprite2D" parent="MoodPanel" unique_id=1692377279]
+position = Vector2(117.50005, 47.50001)
+scale = Vector2(0.34183654, 0.2670157)
+texture = ExtResource("6_48q88")
 
 [node name="Transition" parent="." unique_id=630841907 instance=ExtResource("2_nxvpl")]
 visible = false
@@ -110,27 +224,5 @@ offset_left = 698.0
 offset_top = 39.0
 offset_right = 698.0
 offset_bottom = 39.0
-
-[node name="Timer" type="Timer" parent="." unique_id=245080067]
-
-[node name="TimeBar" type="ProgressBar" parent="." unique_id=1843385744]
-offset_left = 125.0
-offset_top = 7.0
-offset_right = 852.0
-offset_bottom = 34.0
-
-[node name="MoodPanel" type="Panel" parent="." unique_id=1115132776]
-offset_left = 735.0
-offset_top = 566.0
-offset_right = 1156.0
-offset_bottom = 648.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_iyjhp")
-
-[node name="MoodBar" type="ProgressBar" parent="MoodPanel" unique_id=983184187]
-layout_mode = 0
-offset_left = 15.0
-offset_top = 34.0
-offset_right = 427.0
-offset_bottom = 61.0
 
 [editable path="Transition"]

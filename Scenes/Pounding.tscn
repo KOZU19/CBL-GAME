@@ -2,10 +2,13 @@
 
 [ext_resource type="Script" uid="uid://phbt1pncb4ub" path="res://Scripts/GeprekStation.gd" id="1_0dloi"]
 [ext_resource type="Texture2D" uid="uid://tbmwtlnmq7nj" path="res://Assets/TempatUlekan.png" id="2_5qia2"]
-[ext_resource type="Texture2D" uid="uid://c4b3wqlompjyb" path="res://Assets/GeprekBG.png" id="2_yuwf6"]
+[ext_resource type="Texture2D" uid="uid://bpdtmp57iv3cn" path="res://Assets/BG- geprek.png" id="2_yuwf6"]
 [ext_resource type="Script" uid="uid://c4sqsosn3pwaj" path="res://Scripts/pestle_controller.gd" id="3_5qia2"]
 [ext_resource type="Texture2D" uid="uid://c8vb7eucqbb1a" path="res://Assets/Chicken-2.png" id="3_yuwf6"]
 [ext_resource type="Texture2D" uid="uid://clap77am0lj5i" path="res://Assets/Ulekan.png" id="5_5omyx"]
+[ext_resource type="Texture2D" uid="uid://cj0qoxac7fvfm" path="res://Assets/Chicken-3.png" id="6_sw3gd"]
+[ext_resource type="Texture2D" uid="uid://c0m2yawbxrndn" path="res://Assets/Chicken-4.png" id="7_npirt"]
+[ext_resource type="Texture2D" uid="uid://b4bexdrlmthe8" path="res://Assets/Chicken-5.png" id="8_ghoel"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1sxlr"]
 size = Vector2(422, 271)
@@ -52,10 +55,12 @@ position = Vector2(-150, -33)
 scale = Vector2(0.737, 0.618)
 texture = ExtResource("3_yuwf6")
 
-[node name="Pestle" type="Area2D" parent="." unique_id=403271244 node_paths=PackedStringArray("pounding_zone", "chicken_progress_bar")]
+[node name="Pestle" type="Area2D" parent="." unique_id=403271244 node_paths=PackedStringArray("pounding_zone", "chicken_Sprite", "chicken_progress_bar")]
 position = Vector2(843, 326)
 script = ExtResource("3_5qia2")
 pounding_zone = NodePath("../Plate/PoundingZone")
+chicken_Sprite = NodePath("../Food/Sprite2D")
+chicken_stage = Array[Texture2D]([ExtResource("3_yuwf6"), ExtResource("6_sw3gd"), ExtResource("7_npirt"), ExtResource("8_ghoel")])
 chicken_progress_bar = NodePath("../ProgressBar")
 
 [node name="Sprite2D" type="Sprite2D" parent="Pestle" unique_id=1070177799]

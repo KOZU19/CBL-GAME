@@ -1,29 +1,48 @@
 [gd_scene format=3 uid="uid://bqw78y8hu8ovx"]
 
-[ext_resource type="Texture2D" uid="uid://dvej727cue15v" path="res://Assets/Card-placeholder/Illustration_20261102_2.png" id="1_3kf3n"]
 [ext_resource type="Script" uid="uid://doyjmj1k05sis" path="res://Scenes/menu.gd" id="1_syfuq"]
-[ext_resource type="Texture2D" uid="uid://3x6nmv7iv7bg" path="res://Assets/Logo.png" id="3_s2c3o"]
+[ext_resource type="Texture2D" uid="uid://bj4wbl7h7nphu" path="res://Assets/Untitled231_20261202040334.png" id="2_idohh"]
+[ext_resource type="Texture2D" uid="uid://owikiqr6ef03" path="res://Assets/Untitled231_20261202040412.png" id="3_wfhf6"]
+[ext_resource type="AudioStream" uid="uid://bm8e1fhdvj4ec" path="res://Scenes/prettyjohn1-corporate-background-music_33sec-483404.mp3" id="4_s2c3o"]
+[ext_resource type="Texture2D" uid="uid://cloeyptqj230q" path="res://Assets/Untitled223_20261202033845.png" id="5_3jcrr"]
+[ext_resource type="Texture2D" uid="uid://cl7y3fxlbwp8b" path="res://Assets/Untitled223_20261202033853.png" id="6_aobxe"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ftygw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_idohh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_wfhf6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iyjhp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_3jcrr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_aobxe")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
 
 [node name="Node2D" type="Node2D" unique_id=174040227]
 script = ExtResource("1_syfuq")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=946765248]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 2.0
-offset_top = -14.0
-offset_right = 1922.0
-offset_bottom = 1066.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="TextureRect" type="AnimatedSprite2D" parent="." unique_id=595687154]
+position = Vector2(582, 320)
 scale = Vector2(0.61, 0.61)
-texture = ExtResource("1_3kf3n")
-
-[node name="Sprite2D" type="Sprite2D" parent="TextureRect" unique_id=872353410]
-position = Vector2(555.7377, 424.59015)
-scale = Vector2(0.8065232, 0.8278688)
-texture = ExtResource("3_s2c3o")
+sprite_frames = SubResource("SpriteFrames_ftygw")
+frame_progress = 0.8794766
 
 [node name="Play" type="Button" parent="." unique_id=224135507]
 offset_left = 62.0
@@ -40,6 +59,17 @@ offset_right = 389.0
 offset_bottom = 605.0
 theme_override_font_sizes/font_size = 55
 text = "Exit"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2084789157]
+position = Vector2(8, 77)
+stream = ExtResource("4_s2c3o")
+autoplay = true
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1905852080]
+position = Vector2(267, 267.00003)
+scale = Vector2(0.28864458, 0.34086818)
+sprite_frames = SubResource("SpriteFrames_iyjhp")
+frame_progress = 0.2746462
 
 [connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]

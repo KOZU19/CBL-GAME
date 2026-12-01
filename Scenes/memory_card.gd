@@ -2,11 +2,11 @@ extends Control
 signal game_finished(mood_gain: float)
 @onready var status: Label = $CenterContainer/VBoxContainer/Status
 @onready var grid_container: GridContainer = $CenterContainer/VBoxContainer/GridContainer
-var card_back= preload("res://Assets/Card-placeholder/back.png")
+var card_back= preload("res://Assets/card-base.png")
 var card_faces=[
-	preload("res://Assets/Card-placeholder/card-1.png"),
-	preload("res://Assets/Card-placeholder/card-2.png"),
-	preload("res://Assets/Card-placeholder/card-3.png")
+	preload("res://Assets/card-1.png"),
+	preload("res://Assets/card-2.png"),
+	preload("res://Assets/card-3.png")
 ]
 var card_values:  Array=[]
 var card_buttons:Array[TextureButton] = []

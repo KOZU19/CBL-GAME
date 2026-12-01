@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://dcl1ebs7meg5q"]
 
+[ext_resource type="Texture2D" uid="uid://deffiw4575hw2" path="res://Assets/Untitled218_20261201150737.png" id="1_epr5b"]
+
 [node name="Node2D" type="Control" unique_id=630841907]
 layout_mode = 3
 anchors_preset = 0
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1526380634]
-layout_mode = 0
-offset_right = 1154.0
-offset_bottom = 666.0
-color = Color(0.60465515, 0.54020774, 1, 1)
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=179677770]
+position = Vector2(511, 360)
+texture = ExtResource("1_epr5b")
 
 [node name="Label" type="Label" parent="." unique_id=555775913]
 layout_mode = 1
@@ -17,13 +17,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 486.0
-offset_top = 272.0
-offset_right = 710.0
-offset_bottom = 408.0
+offset_left = 410.0
+offset_top = 196.0
+offset_right = 634.0
+offset_bottom = 332.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 66
+theme_override_colors/font_color = Color(0.3083999, 0.3083999, 0.3083999, 1)
+theme_override_font_sizes/font_size = 101
 text = "Day 1"
 
 [node name="ProductionResult" type="Label" parent="." unique_id=1931166945]
@@ -33,13 +34,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 485.0
-offset_top = 338.0
-offset_right = 709.0
-offset_bottom = 474.0
+offset_left = 308.0
+offset_top = 332.0
+offset_right = 869.0
+offset_bottom = 468.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 66
+theme_override_colors/font_color = Color(0.17785347, 0.17785347, 0.17785347, 1)
+theme_override_font_sizes/font_size = 52
 text = "Production: 7 / 10"
 
 [node name="StatusResult" type="Label" parent="." unique_id=581163822]
@@ -49,11 +51,12 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 352.0
-offset_top = 398.0
-offset_right = 846.0
-offset_bottom = 534.0
+offset_left = 344.0
+offset_top = 396.0
+offset_right = 838.0
+offset_bottom = 532.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 66
+theme_override_colors/font_color = Color(0.2627451, 0.2627451, 0.2627451, 0.68235296)
+theme_override_font_sizes/font_size = 48
 text = "Target Reached"

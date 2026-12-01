@@ -10,10 +10,10 @@ config_version=5
 
 [application]
 
-config/name="GeprekPakKiyo!"
+config/name="Oh My Suminah"
 run/main_scene="uid://bqw78y8hu8ovx"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://bw0q1a7a00rkv"
 
 [autoload]
 
@@ -26,7 +26,9 @@ directories/dch_directory={
 "unit_test_character": "res://Tests/Resources/unit_test_character.dch"
 }
 directories/dtl_directory={
-"timeline": "res://timeline.dtl"
+"over": "res://over.dtl",
+"timeline": "res://timeline.dtl",
+"win": "res://win.dtl"
 }
 layout/style_directory={}
 text/letter_speed=0.01
